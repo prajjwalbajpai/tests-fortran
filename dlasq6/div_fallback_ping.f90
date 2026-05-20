@@ -1,0 +1,27 @@
+program test_dlasq6_ping
+  implicit none
+
+  integer :: i0, n0, pp
+  double precision :: dmin, dmin1, dmin2
+  double precision :: dn, dnm1, dnm2
+  double precision, dimension(16) :: z
+
+  i0 = 1
+  n0 = 4
+  pp = 0
+
+  z = (/ &
+    1.0d-320, 0.0d0, &
+    0.0d0,    0.0d0, &
+    1.0d0,    0.0d0, &
+    3.0d0,    0.0d0, &
+    11.0d0,   0.0d0, &
+    4.0d0,    0.0d0, &
+    20.0d0,   0.0d0, &
+    0.0d0,    0.0d0  &
+  /)
+
+  call dlasq6(i0, n0, z, pp, dmin, dmin1, dmin2, dn, dnm1, dnm2)
+
+  print *, dmin, dmin1, dmin2, dn, dnm1, dnm2
+end program test_dlasq6_ping
