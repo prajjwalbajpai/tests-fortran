@@ -1,12 +1,30 @@
-program test_tc1
+program test_d4_ttype__1
   implicit none
   double precision, dimension(16) :: z
   double precision :: tau, g
-  integer :: ttype
-	z = (/ 5.0d0, 0.0d0, 7.0d0, 0.0d0, 9.0d0, 0.0d0, 3.0d0, 0.0d0, &
-			10.0d0, 0.0d0, 4.5d0, 0.0d0, 18.0d0, 0.0d0, 0.0d0, 0.0d0 /)
+  integer :: ttype, j
+
+  z(1) = 5.00000000000000000d+00
+  z(2) = 0.0d0
+  z(3) = 7.00000000000000000d+00
+  z(4) = 0.0d0
+  z(5) = 9.00000000000000000d+00
+  z(6) = 0.0d0
+  z(7) = 3.00000000000000000d+00
+  z(8) = 0.0d0
+  z(9) = 1.00000000000000000d+01
+  z(10) = 0.0d0
+  z(11) = 4.50000000000000000d+00
+  z(12) = 0.0d0
+  z(13) = 1.80000000000000000d+01
+  z(14) = 0.0d0
+  z(15) = 0.0d0
+  z(16) = 0.0d0
   g = 0.0d0
-  call dlasq4(1, 4, z, 0, 4, -0.5d0, 0.15d0, 0.1d0, &
-              0.8d0, 0.7d0, 0.6d0, tau, ttype, g)
-  print *, "tau=", tau, "ttype=", ttype, "g=", g
-end program
+  call dlasq4(1, 4, z, 0, 4, -5.00000000000000000d-01, 1.49999999999999994d-01, 1.00000000000000006d-01, &
+               8.00000000000000044d-01, 6.99999999999999956d-01, 5.99999999999999978d-01, tau, ttype, g)
+  do j = 1, 16
+    write(*, '(ES25.17E3)', advance='no') z(j)
+  end do
+  print *
+end program test_d4_ttype__1
