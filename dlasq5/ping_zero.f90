@@ -1,7 +1,7 @@
 program test_dlasq5
   implicit none
 
-  integer :: i0, n0, pp
+  integer :: i0, n0, pp, j
   logical :: ieee
   double precision :: tau, sigma, eps
   double precision :: dmin, dmin1, dmin2
@@ -29,6 +29,11 @@ program test_dlasq5
   /)
 
   call dlasq5(i0, n0, z, pp, tau, sigma, dmin, dmin1, dmin2, dn, dnm1, dnm2, ieee, eps)
+
+  do j = 1, 16
+    write(*, '(ES25.17E3)', advance='no') z(j)
+  end do
+  print *
 
   print *, "dmin  =", dmin
   print *, "dmin1 =", dmin1
